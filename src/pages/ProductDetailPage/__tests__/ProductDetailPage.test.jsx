@@ -3,48 +3,8 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { vi } from 'vitest'
 import { useProduct } from '../../../hooks/useProducts'
 import { ProductDetailPage } from '../ProductDetailPage'
-import PropTypes from 'prop-types';
 
-// --- Mocks globales (solo una vez) ---
-vi.mock('../../../api/products', () => ({
-    productApi: {
-        getProductById: vi.fn()
-    }
-}))
-
-const MockProductImage = ({ src, alt }) => <img src={src} alt={alt} data-testid="product-image" />;
-MockProductImage.propTypes = {
-    src: PropTypes.string.isRequired,
-    alt: PropTypes.string.isRequired,
-};
-vi.mock('../../components/ProductImage/ProductImage', () => ({
-    ProductImage: MockProductImage,
-}))
-
-const MockProductDescription = ({ product }) => (
-    <div data-testid="product-description">
-        <h2>{product.model}</h2>
-        <p>{product.cpu}</p>
-        <p>{product.ram}</p>
-        <p>{product.price}€</p>
-    </div>
-);
-MockProductDescription.propTypes = {
-    product: PropTypes.shape({
-        model: PropTypes.string.isRequired,
-        cpu: PropTypes.string.isRequired,
-        ram: PropTypes.string.isRequired,
-        price: PropTypes.number.isRequired,
-    }).isRequired,
-};
-vi.mock('../../components/ProductDescription/ProductDescription', () => ({
-    ProductDescription: MockProductDescription,
-}))
-
-vi.mock('../../components/ProductActions/ProductActions', () => ({
-    ProductActions: () => <div data-testid="product-actions">Actions</div>
-}))
-
+// --- Mocks globales ---
 vi.mock('../../../hooks/useProducts', () => ({
     useProduct: vi.fn()
 }))
@@ -67,6 +27,10 @@ const mockProduct = {
     os: 'iOS 15',
     displayResolution: '1170 x 2532 pixels',
     battery: '3095 mAh',
+    primaryCamera: '12 MP',
+    secondaryCamera: '12 MP',
+    dimentions: '146.7 x 71.5 x 7.7 mm',
+    weight: '174',
     imgUrl: 'http://example.com/iphone.jpg',
     options: {
         colors: [{ code: '#000000', name: 'Black' }],

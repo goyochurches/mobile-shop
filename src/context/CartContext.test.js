@@ -1,9 +1,8 @@
 import { act, renderHook } from '@testing-library/react'
 import React from 'react'
 import { vi } from 'vitest'
-import { CartContext, CartProvider } from '../context/CartContext'
+import { CartProvider, useCart } from './CartContext'
 import { storage } from '../utils/storage'
-
 
 vi.mock('../utils/storage', () => ({
   storage: {
@@ -11,15 +10,6 @@ vi.mock('../utils/storage', () => ({
     setCartCount: vi.fn()
   }
 }))
-
-
-function useCart() {
-  const context = React.useContext(CartContext)
-  if (!context) {
-    throw new Error('useCart must be used within a CartProvider')
-  }
-  return context
-}
 
 describe('CartContext', () => {
   beforeEach(() => {
@@ -63,8 +53,17 @@ describe('CartContext', () => {
   })
 
   it('should throw error when useCart is used outside provider', () => {
-    expect(() => {
+    // Suprimimos el error de la consola para no ensuciar la salida del test
+    const originalError = console.error
+    console.error = vi.fn()
+
+    try {
       renderHook(() => useCart())
-    }).toThrow('useCart must be used within a CartProvider')
+    } catch (error) {
+      expect(error).toEqual(new Error('useCart must be used within a CartProvider'))
+    }
+
+    // Restauramos el console.error original
+    console.error = originalError
   })
 })

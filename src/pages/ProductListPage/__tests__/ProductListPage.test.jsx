@@ -7,8 +7,8 @@ import { ProductListPage } from '../ProductListPage'
 vi.mock('../../../api/products')
 
 const mockProducts = [
-    { id: '1', model: 'iPhone 13', brand: 'Apple', price: 999 },
-    { id: '2', model: 'Galaxy S21', brand: 'Samsung', price: 899 }
+    { id: '1', model: 'iPhone 13', brand: 'Apple', price: 999, imgUrl: 'http://example.com/iphone.jpg' },
+    { id: '2', model: 'Galaxy S21', brand: 'Samsung', price: 899, imgUrl: 'http://example.com/galaxy.jpg' }
 ]
 
 describe('ProductListPage', () => {

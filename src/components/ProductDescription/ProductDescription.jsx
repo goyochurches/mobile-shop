@@ -38,22 +38,28 @@ export function ProductDescription({ product }) {
             <span className="flex-grow-1">{product.battery}</span>
           </div>
 
-          <div className="list-group-item d-flex px-0">
-            <span className="fw-semibold text-muted" style={{ minWidth: '140px' }}>Cámaras:</span>
-            <span className="flex-grow-1">
-              {product.primaryCamera} (principal) / {product.secondaryCmera} (frontal)
-            </span>
-          </div>
+          {product.primaryCamera && product.secondaryCamera &&
+            <div className="list-group-item d-flex px-0">
+              <span className="fw-semibold text-muted" style={{ minWidth: '140px' }}>Cámaras:</span>
+              <span className="flex-grow-1">
+                {product.primaryCamera} (principal) / {product.secondaryCamera} (frontal)
+              </span>
+            </div>
+          }
 
-          <div className="list-group-item d-flex px-0">
-            <span className="fw-semibold text-muted" style={{ minWidth: '140px' }}>Dimensiones:</span>
-            <span className="flex-grow-1">{product.dimentions}</span>
-          </div>
+          {product.dimentions && 
+            <div className="list-group-item d-flex px-0">
+              <span className="fw-semibold text-muted" style={{ minWidth: '140px' }}>Dimensiones:</span>
+              <span className="flex-grow-1">{product.dimentions}</span>
+            </div>
+          }
 
-          <div className="list-group-item d-flex px-0">
-            <span className="fw-semibold text-muted" style={{ minWidth: '140px' }}>Peso:</span>
-            <span className="flex-grow-1">{product.weight}g</span>
-          </div>
+          {product.weight &&
+            <div className="list-group-item d-flex px-0">
+              <span className="fw-semibold text-muted" style={{ minWidth: '140px' }}>Peso:</span>
+              <span className="flex-grow-1">{product.weight}g</span>
+            </div>
+          }
         </div>
       </div>
     </div>
@@ -64,15 +70,15 @@ ProductDescription.propTypes = {
   product: PropTypes.shape({
     brand: PropTypes.string.isRequired,
     model: PropTypes.string.isRequired,
-    price: PropTypes.string.isRequired,
+    price: PropTypes.number.isRequired,
     cpu: PropTypes.string.isRequired,
     ram: PropTypes.string.isRequired,
     os: PropTypes.string.isRequired,
     displayResolution: PropTypes.string.isRequired,
     battery: PropTypes.string.isRequired,
-    primaryCamera: PropTypes.string.isRequired,
-    secondaryCmera: PropTypes.string.isRequired,
-    dimentions: PropTypes.string.isRequired,
-    weight: PropTypes.string.isRequired,
+    primaryCamera: PropTypes.string,
+    secondaryCamera: PropTypes.string,
+    dimentions: PropTypes.string,
+    weight: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
   }).isRequired,
 };

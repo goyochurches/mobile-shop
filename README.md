@@ -70,16 +70,6 @@ Sirve la build de producción localmente
 # Ejecutar todos los tests
 npm test
 
-# Tests en modo watch
-npm test -- --watch
-
-# Tests con cobertura
-npm run test:coverage
-
-# Tests con interfaz
-npm run test:ui
-```
-
 ### LINT - Comprobación de Código
 
 ```bash
