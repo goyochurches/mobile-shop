@@ -1,5 +1,6 @@
 import { createContext, useEffect, useState } from 'react'
 import { storage } from '../utils/storage'
+import PropTypes from 'prop-types';
 
 export const CartContext = createContext()
 
@@ -25,3 +26,7 @@ export function CartProvider({ children }) {
     </CartContext.Provider>
   )
 }
+
+CartProvider.propTypes = {
+  children: PropTypes.node.isRequired,
+};

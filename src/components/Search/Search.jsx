@@ -1,3 +1,5 @@
+import PropTypes from 'prop-types';
+
 export function Search({ value, onChange, placeholder = "Buscar por marca o modelo..." }) {
   return (
     <div className="position-relative" style={{ maxWidth: '600px' }}>
@@ -21,3 +23,9 @@ export function Search({ value, onChange, placeholder = "Buscar por marca o mode
     </div>
   )
 }
+
+Search.propTypes = {
+  value: PropTypes.string.isRequired,
+  onChange: PropTypes.func.isRequired,
+  placeholder: PropTypes.string,
+};

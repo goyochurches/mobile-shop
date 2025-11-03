@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { productApi } from '../../api/products'
 import { useCart } from '../../hooks/useCart'
+import PropTypes from 'prop-types';
 
 export function ProductActions({ product }) {
   const { updateCartCount } = useCart()
@@ -24,7 +25,7 @@ export function ProductActions({ product }) {
 
       setMessage({ type: 'success', text: '¡Producto añadido al carrito!' })
       setTimeout(() => setMessage(null), 3000)
-    } catch (error) {
+    } catch {
       setMessage({ type: 'error', text: 'Error al añadir el producto' })
     } finally {
       setLoading(false)
@@ -97,3 +98,19 @@ export function ProductActions({ product }) {
     </div>
   )
 }
+
+ProductActions.propTypes = {
+  product: PropTypes.shape({
+    id: PropTypes.string.isRequired,
+    options: PropTypes.shape({
+      colors: PropTypes.arrayOf(PropTypes.shape({
+        code: PropTypes.string.isRequired,
+        name: PropTypes.string.isRequired,
+      })).isRequired,
+      storages: PropTypes.arrayOf(PropTypes.shape({
+        code: PropTypes.string.isRequired,
+        name: PropTypes.string.isRequired,
+      })).isRequired,
+    }).isRequired,
+  }).isRequired,
+};

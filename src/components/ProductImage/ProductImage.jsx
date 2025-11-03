@@ -1,3 +1,5 @@
+import PropTypes from 'prop-types';
+
 export function ProductImage({ src, alt }) {
   return (
     <div className="bg-light rounded p-5" style={{ aspectRatio: '1' }}>
@@ -10,3 +12,8 @@ export function ProductImage({ src, alt }) {
     </div>
   )
 }
+
+ProductImage.propTypes = {
+  src: PropTypes.string.isRequired,
+  alt: PropTypes.string.isRequired,
+};

@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 
 export function CartIcon({ count = 0 }) {
   return (
@@ -9,5 +10,9 @@ export function CartIcon({ count = 0 }) {
     </div>
   );
 }
+
+CartIcon.propTypes = {
+  count: PropTypes.number
+};
 
 export default CartIcon;

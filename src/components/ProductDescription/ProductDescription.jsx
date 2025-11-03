@@ -1,3 +1,5 @@
+import PropTypes from 'prop-types';
+
 export function ProductDescription({ product }) {
   return (
     <div>
@@ -57,3 +59,20 @@ export function ProductDescription({ product }) {
     </div>
   )
 }
+
+ProductDescription.propTypes = {
+  product: PropTypes.shape({
+    brand: PropTypes.string.isRequired,
+    model: PropTypes.string.isRequired,
+    price: PropTypes.string.isRequired,
+    cpu: PropTypes.string.isRequired,
+    ram: PropTypes.string.isRequired,
+    os: PropTypes.string.isRequired,
+    displayResolution: PropTypes.string.isRequired,
+    battery: PropTypes.string.isRequired,
+    primaryCamera: PropTypes.string.isRequired,
+    secondaryCmera: PropTypes.string.isRequired,
+    dimentions: PropTypes.string.isRequired,
+    weight: PropTypes.string.isRequired,
+  }).isRequired,
+};

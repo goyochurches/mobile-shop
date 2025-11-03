@@ -3,6 +3,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { vi } from 'vitest'
 import { useProduct } from '../../../hooks/useProducts'
 import { ProductDetailPage } from '../ProductDetailPage'
+import PropTypes from 'prop-types';
 
 // --- Mocks globales (solo una vez) ---
 vi.mock('../../../api/products', () => ({
@@ -11,19 +12,33 @@ vi.mock('../../../api/products', () => ({
     }
 }))
 
+const MockProductImage = ({ src, alt }) => <img src={src} alt={alt} data-testid="product-image" />;
+MockProductImage.propTypes = {
+    src: PropTypes.string.isRequired,
+    alt: PropTypes.string.isRequired,
+};
 vi.mock('../../components/ProductImage/ProductImage', () => ({
-    ProductImage: ({ src, alt }) => <img src={src} alt={alt} data-testid="product-image" />
+    ProductImage: MockProductImage,
 }))
 
+const MockProductDescription = ({ product }) => (
+    <div data-testid="product-description">
+        <h2>{product.model}</h2>
+        <p>{product.cpu}</p>
+        <p>{product.ram}</p>
+        <p>{product.price}€</p>
+    </div>
+);
+MockProductDescription.propTypes = {
+    product: PropTypes.shape({
+        model: PropTypes.string.isRequired,
+        cpu: PropTypes.string.isRequired,
+        ram: PropTypes.string.isRequired,
+        price: PropTypes.number.isRequired,
+    }).isRequired,
+};
 vi.mock('../../components/ProductDescription/ProductDescription', () => ({
-    ProductDescription: ({ product }) => (
-        <div data-testid="product-description">
-            <h2>{product.model}</h2>
-            <p>{product.cpu}</p>
-            <p>{product.ram}</p>
-            <p>{product.price}€</p>
-        </div>
-    )
+    ProductDescription: MockProductDescription,
 }))
 
 vi.mock('../../components/ProductActions/ProductActions', () => ({

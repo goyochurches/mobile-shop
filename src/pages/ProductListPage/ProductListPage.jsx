@@ -52,7 +52,7 @@ export function ProductListPage() {
         <div className="text-center py-5">
           {searchTerm ? (
             <>
-              <p className="fs-5 text-muted mb-3">No se encontraron productos para "{searchTerm}"</p>
+              <p className="fs-5 text-muted mb-3">No se encontraron productos para &quot;{searchTerm}&quot;</p>
               <button 
                 className="btn btn-primary"
                 onClick={() => setSearchTerm('')}
@@ -69,7 +69,7 @@ export function ProductListPage() {
           {searchTerm && (
             <div className="mb-3 text-muted">
               <p>
-                {filteredProducts.length} resultado{filteredProducts.length !== 1 ? 's' : ''} para "{searchTerm}"
+                {filteredProducts.length} resultado{filteredProducts.length !== 1 ? 's' : ''} para &quot;{searchTerm}&quot;
               </p>
             </div>
           )}

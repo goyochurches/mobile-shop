@@ -1,7 +1,6 @@
 // src/components/ProductItem/__tests__/ProductItem.test.jsx
 import { render, screen } from '@testing-library/react'
 import { BrowserRouter } from 'react-router-dom'
-import { vi } from 'vitest'
 import { ProductItem } from '../ProductItem'
 
 const mockProduct = {

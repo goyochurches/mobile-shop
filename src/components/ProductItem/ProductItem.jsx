@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import PropTypes from 'prop-types';
 
 export function ProductItem({ product }) {
   return (
@@ -20,3 +21,13 @@ export function ProductItem({ product }) {
     </Link>
   )
 }
+
+ProductItem.propTypes = {
+  product: PropTypes.shape({
+    id: PropTypes.string.isRequired,
+    imgUrl: PropTypes.string.isRequired,
+    brand: PropTypes.string.isRequired,
+    model: PropTypes.string.isRequired,
+    price: PropTypes.string.isRequired,
+  }).isRequired,
+};
